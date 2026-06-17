@@ -28,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    /* Background grain */
     body::before {
       content: '';
       position: fixed;
@@ -88,7 +87,6 @@
       display: inline-block;
     }
 
-    /* File card */
     .file-list {
       display: flex;
       flex-direction: column;
@@ -112,6 +110,12 @@
     .file-card:hover {
       border-color: var(--accent);
       transform: translateX(4px);
+    }
+
+    .file-card a {
+      text-decoration: none;
+      color: inherit;
+      display: contents;
     }
 
     .file-icon {
@@ -191,7 +195,6 @@
       white-space: nowrap;
     }
 
-    /* Empty state */
     .empty {
       text-align: center;
       padding: 60px 20px;
@@ -203,7 +206,6 @@
     .empty svg { margin-bottom: 16px; opacity: 0.3; }
     .empty p { font-size: 13px; }
 
-    /* Footer */
     footer {
       margin-top: 48px;
       font-size: 11px;
@@ -244,15 +246,20 @@
   </div>
 
   <script>
+    // OJO: agregué el campo "path" — es la ruta REAL al archivo en disco/servidor.
+    // Antes el href estaba hardcodeado igual para todos; ahora cada archivo
+    // apunta a su propia ruta.
     const files = [
       {
         name: "Diego_quioza_Eva2__1_.pptx",
+        path: "./Diego_quioza_Eva2 (1).pptx",
         size: 965339,
         modified: "2026-05-20T01:36:39Z",
         ext: "pptx"
       },
       {
         name: "TrekSafe_Presentacion (2).pptx",
+        path: "./TrekSafe_Presentacion (2).pptx",
         size: 965339,
         modified: "2026-05-20T01:36:39Z",
         ext: "pptx"
@@ -307,18 +314,19 @@
         const card = document.createElement("div");
         card.className = "file-card";
         card.style.animationDelay = `${i * 0.07}s`;
+        // Cada <a> usa f.path (ruta propia del archivo), no un string fijo.
         card.innerHTML = `
-          <div class="file-icon ${getIconClass(f.ext)}">${getIcon(f.ext)}</div>
-          <div class="file-info">
-            <a href="./Diego_quioza_Eva2 (1).pptx">
-            <div class="file-name">${f.name}</div>
-            <div class="file-details">
-              <span class="badge ${getBadgeClass(f.ext)}">${f.ext.toUpperCase()}</span>
-              <span>${formatDate(f.modified)}</span>
+          <a href="${encodeURI(f.path)}" download="${f.name}">
+            <div class="file-icon ${getIconClass(f.ext)}">${getIcon(f.ext)}</div>
+            <div class="file-info">
+              <div class="file-name">${f.name}</div>
+              <div class="file-details">
+                <span class="badge ${getBadgeClass(f.ext)}">${f.ext.toUpperCase()}</span>
+                <span>${formatDate(f.modified)}</span>
+              </div>
             </div>
-            </a>
-          </div>
-          <div class="file-size">${formatSize(f.size)}</div>`;
+            <div class="file-size">${formatSize(f.size)}</div>
+          </a>`;
         list.appendChild(card);
       });
     }
